@@ -1,10 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
-  <rect width="160" height="100" rx="8" fill="#17212e" />
-  <path d="m26 17 28 42m80-35L91 63" stroke="#f08062" stroke-linecap="round" stroke-width="2" />
-  <path d="M38 61a35 35 0 0 1 70 0" fill="none" stroke="#81c8d0" stroke-dasharray="3 4" stroke-width="2" />
-  <circle cx="78" cy="57" r="13" fill="none" stroke="#e7c66d" stroke-width="2" />
-  <circle cx="78" cy="57" r="4" fill="#e7c66d" />
-  <path d="M9 82h25l6 9H5zm55-3h27l6 12H59zm54 3h26l5 9h-36z" fill="#83c784" />
-  <path d="m34 49 4-6 4 6m43 13 4-6 4 6m40-20 4-6 4 6" fill="none" stroke="#f08062" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
-  <path d="M4 93h152" stroke="#466075" stroke-width="2" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80">
+  <defs>
+    <pattern id="scanlines" width="2" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 3.5h2" stroke="#7fffe0" stroke-opacity=".08" />
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.2" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="296" height="76" rx="5" fill="#07141a" stroke="#28636a" stroke-width="2" />
+  <rect x="7" y="7" width="286" height="66" rx="2" fill="#091b20" />
+  <path d="M16 15h30m-30 5h13m225-5h30m-13 5h13" fill="none" stroke="#287c70" stroke-width="1.5" />
+  <path d="M47 57a34 34 0 0 1 68 0" fill="none" stroke="#45bda5" stroke-dasharray="3 3" stroke-width="1.5" />
+  <path d="m72 17 32 39m125-31-48 27" fill="none" stroke="#d0ff8a" stroke-linecap="round" stroke-width="1.5" />
+  <circle cx="137" cy="48" r="13" fill="none" stroke="#83f5c9" stroke-width="1.5" />
+  <circle cx="137" cy="48" r="4" fill="#d0ff8a" filter="url(#glow)" />
+  <circle cx="137" cy="48" r="20" fill="none" stroke="#45bda5" stroke-opacity=".55" stroke-width="1" />
+  <path d="M42 63h25l5 8H37zm83-2h25l5 10h-35zm83 2h25l5 8h-35z" fill="#83f5c9" filter="url(#glow)" />
+  <path d="M7 73h286" stroke="#45bda5" stroke-width="1" />
+  <rect x="7" y="7" width="286" height="66" rx="2" fill="url(#scanlines)" />
 </svg>

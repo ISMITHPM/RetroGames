@@ -9,6 +9,8 @@
   const selectionStatus = document.querySelector("#selection-status");
   const defaultOptionsLabel = document.querySelector("#default-options");
   const gameOptionsList = document.querySelector("#game-options-list");
+  const scoreGameSelect = document.querySelector("#score-game-select");
+  const scoreCaption = document.querySelector("#score-caption");
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   const tabList = document.querySelector("#cabinet-tabs");
   const tabPanels = document.querySelector(".tab-panels");
@@ -23,6 +25,7 @@
   let renderedModeGameId = null;
 
   let selectedGameId = games[0].id;
+  let scoreGameId = games[0].id;
   let gameSettings = settingsApi.normalizeGameSettings({}, games);
   let highScores = [];
 
@@ -57,7 +60,10 @@
 
   function selectGame(gameId) {
     selectedGameId = gameId;
+    scoreGameId = gameId;
+    scoreGameSelect.value = gameId;
     render();
+    renderHighScores();
     saveSettings();
   }
 
@@ -112,33 +118,52 @@
 
   function renderHighScores() {
     highScoreRows.replaceChildren();
-    if (highScores.length === 0) {
+    const gameScores = highScores
+      .filter((entry) => entry.gameId === scoreGameId)
+      .slice(0, 5);
+    const gameName = gameNames.get(scoreGameId);
+    scoreCaption.textContent = `Top five for ${gameName}`;
+
+    if (gameScores.length === 0) {
       const row = document.createElement("tr");
       const message = document.createElement("td");
       message.className = "empty-scores";
-      message.colSpan = 4;
-      message.textContent =
-        "No scores yet. Records will appear here after a game.";
+      message.colSpan = 3;
+      message.textContent = `No ${gameName} scores yet.`;
       row.append(message);
       highScoreRows.append(row);
       return;
     }
 
     const numberFormat = new Intl.NumberFormat();
-    highScores.forEach((entry, index) => {
+    gameScores.forEach((entry, index) => {
       const row = document.createElement("tr");
       const rank = document.createElement("td");
-      const gameName = document.createElement("td");
       const player = document.createElement("td");
       const score = document.createElement("td");
       rank.textContent = String(index + 1).padStart(2, "0");
-      gameName.textContent = gameNames.get(entry.gameId);
       player.textContent = entry.player;
       score.textContent = numberFormat.format(entry.score);
-      row.append(rank, gameName, player, score);
+      row.append(rank, player, score);
       highScoreRows.append(row);
     });
   }
+
+  function createScoreGameOptions() {
+    scoreGameSelect.replaceChildren();
+    for (const game of games) {
+      const option = document.createElement("option");
+      option.value = game.id;
+      option.textContent = game.name;
+      scoreGameSelect.append(option);
+    }
+    scoreGameSelect.value = scoreGameId;
+  }
+
+  scoreGameSelect.addEventListener("change", () => {
+    scoreGameId = scoreGameSelect.value;
+    renderHighScores();
+  });
 
   function selectTab(name, moveFocus = false) {
     for (const tab of tabs) {
@@ -342,6 +367,13 @@
     launchUrl.searchParams.set("cabinet", settings.cabinetMode);
 
     try {
+      const [originTab] = await chrome.tabs.query({
+        active: true,
+        currentWindow: true,
+      });
+      if (Number.isInteger(originTab?.id)) {
+        launchUrl.searchParams.set("originTab", String(originTab.id));
+      }
       await chrome.tabs.create({ url: launchUrl.href, active: true });
       window.close();
     } catch {
@@ -367,6 +399,7 @@
       if (games.some((game) => game.id === saved.selectedGameId)) {
         selectedGameId = saved.selectedGameId;
       }
+      scoreGameId = selectedGameId;
       gameSettings = settingsApi.normalizeGameSettings(
         saved.gameSettings,
         games,
@@ -387,6 +420,7 @@
     }
     createGameTiles();
     createGameOptions();
+    createScoreGameOptions();
     renderHighScores();
     render();
   }

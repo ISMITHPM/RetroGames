@@ -1,11 +1,11 @@
 (() => {
-  const MAX_HIGH_SCORES = 10;
+  const MAX_HIGH_SCORES_PER_GAME = 5;
 
   function normalizeHighScores(entries, gameIds) {
     const allowedGames = new Set(gameIds);
     if (!Array.isArray(entries)) return [];
 
-    return entries
+    const rankedEntries = entries
       .filter(
         (entry) =>
           entry &&
@@ -26,8 +26,14 @@
       .sort(
         (first, second) =>
           second.score - first.score || first.achievedAt - second.achievedAt,
-      )
-      .slice(0, MAX_HIGH_SCORES);
+      );
+    const counts = new Map();
+    return rankedEntries.filter((entry) => {
+      const count = counts.get(entry.gameId) ?? 0;
+      if (count >= MAX_HIGH_SCORES_PER_GAME) return false;
+      counts.set(entry.gameId, count + 1);
+      return true;
+    });
   }
 
   function addHighScore(entries, newEntry, gameIds) {

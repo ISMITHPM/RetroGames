@@ -1,8 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
-  <rect width="160" height="100" rx="8" fill="#18251d" />
-  <path d="M24 22h112M24 38h112M24 54h112M24 70h112M24 86h112M32 14v76m16-76v76m16-76v76m16-76v76m16-76v76m16-76v76m16-76v76" stroke="#344a38" stroke-width="1" />
-  <path d="M48 30h16v16h16v16h16v-16h16" fill="none" stroke="#a2d96e" stroke-linecap="square" stroke-linejoin="miter" stroke-width="11" />
-  <rect x="107" y="41" width="10" height="10" fill="#ef825e" />
-  <path d="M112 39v-5m0 2 4-2" stroke="#d4dd72" stroke-linecap="round" stroke-width="2" />
-  <rect x="45" y="27" width="4" height="4" fill="#14231a" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80">
+  <defs>
+    <pattern id="scanlines" width="2" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 3.5h2" stroke="#7fffe0" stroke-opacity=".08" />
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.2" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="296" height="76" rx="5" fill="#07141a" stroke="#28636a" stroke-width="2" />
+  <rect x="7" y="7" width="286" height="66" rx="2" fill="#091b20" />
+  <path d="M16 15h30m-30 5h13m225-5h30m-13 5h13" fill="none" stroke="#287c70" stroke-width="1.5" />
+  <path d="M89 18h122M89 29h122M89 40h122M89 51h122M89 62h122M100 13v54m11-54v54m11-54v54m11-54v54m11-54v54m11-54v54m11-54v54m11-54v54m11-54v54" stroke="#287c70" stroke-opacity=".5" stroke-width=".8" />
+  <path d="M111 24h11v11h11v11h11V35h11V24h11v11h11v11h11" fill="none" stroke="#d0ff8a" stroke-linecap="square" stroke-linejoin="miter" stroke-width="7" filter="url(#glow)" />
+  <path d="M111 20v-4m0 2 3-2" fill="none" stroke="#83f5c9" stroke-linecap="round" stroke-width="1.5" />
+  <circle cx="223" cy="29" r="5" fill="none" stroke="#83f5c9" stroke-width="2" />
+  <path d="M223 23v-3m0 2 3-2" fill="none" stroke="#d0ff8a" stroke-linecap="round" stroke-width="1.5" />
+  <rect x="7" y="7" width="286" height="66" rx="2" fill="url(#scanlines)" />
 </svg>

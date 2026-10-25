@@ -1,15 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
-  <rect width="160" height="100" rx="8" fill="#101e31" />
-  <g fill="#79d17e">
-    <path d="M25 22h8v6h8v-6h8v6h6v8h-6v6h-6v-6h-8v6h-6v-6h-8v-8h4z" />
-    <path d="M62 22h8v6h8v-6h8v6h6v8h-6v6h-6v-6h-8v6h-6v-6h-8v-8h4z" />
-    <path d="M99 22h8v6h8v-6h8v6h6v8h-6v6h-6v-6h-8v6h-6v-6h-8v-8h4z" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80">
+  <defs>
+    <pattern id="scanlines" width="2" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 3.5h2" stroke="#7fffe0" stroke-opacity=".08" />
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.2" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="296" height="76" rx="5" fill="#07141a" stroke="#28636a" stroke-width="2" />
+  <rect x="7" y="7" width="286" height="66" rx="2" fill="#091b20" />
+  <path d="M16 15h30m-30 5h13m225-5h30m-13 5h13" fill="none" stroke="#287c70" stroke-width="1.5" />
+  <g fill="#d0ff8a" filter="url(#glow)">
+    <path d="M93 20h7v4h7v-4h7v4h4v6h-4v4h-4v-4h-7v4h-4v-4h-7v-6h1z" />
+    <path d="M137 20h7v4h7v-4h7v4h4v6h-4v4h-4v-4h-7v4h-4v-4h-7v-6h1z" />
+    <path d="M181 20h7v4h7v-4h7v4h4v6h-4v4h-4v-4h-7v4h-4v-4h-7v-6h1z" />
+    <path d="M115 39h7v4h7v-4h7v4h4v6h-4v4h-4v-4h-7v4h-4v-4h-7v-6h1z" />
+    <path d="M159 39h7v4h7v-4h7v4h4v6h-4v4h-4v-4h-7v4h-4v-4h-7v-6h1z" />
   </g>
-  <g fill="#ed9358">
-    <path d="M43 45h8v6h8v-6h8v6h6v8h-6v6h-6v-6h-8v6h-6v-6h-8v-8h4z" />
-    <path d="M80 45h8v6h8v-6h8v6h6v8h-6v6h-6v-6h-8v6h-6v-6h-8v-8h4z" />
-  </g>
-  <path d="M32 75v-8m37 3v-8m37 8v-8" stroke="#78c9e4" stroke-linecap="round" stroke-width="2" />
-  <path d="M70 86h8v-6h4v-6h8v6h4v6h8v5H70z" fill="#d7e987" />
-  <path d="M10 91h140" stroke="#31506b" stroke-width="2" />
+  <path d="M147 66h7v-5h4v-5h7v5h4v5h7v4h-29z" fill="#83f5c9" filter="url(#glow)" />
+  <path d="M33 68h34m166 0h34" stroke="#287c70" stroke-width="1.5" />
+  <path d="M7 73h286" stroke="#45bda5" stroke-width="1" />
+  <rect x="7" y="7" width="286" height="66" rx="2" fill="url(#scanlines)" />
 </svg>

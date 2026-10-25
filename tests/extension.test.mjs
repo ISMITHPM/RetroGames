@@ -34,11 +34,11 @@ test("return service worker is packaged and game page contains no options", asyn
   const gamePage = await readFile(new URL("game.html", projectRoot), "utf8");
   assert.doesNotMatch(
     gamePage,
-    /data-cabinet-mode|data-launch-target|role="tab"/,
+    /data-cabinet-mode|data-launch-target|OPEN GAME IN/,
   );
 });
 
-test("return flow closes the game tab before opening the popup", async () => {
+test("return flow prefers the tab that opened the game", async () => {
   const background = await readFile(
     new URL("background.js", projectRoot),
     "utf8",
@@ -57,8 +57,9 @@ test("return flow closes the game tab before opening the popup", async () => {
       async query({ windowId }) {
         calls.push(["query", windowId]);
         return [
-          { id: 8, windowId },
-          { id: 9, windowId },
+          { id: 5, windowId, index: 0 },
+          { id: 8, windowId, index: 2 },
+          { id: 9, windowId, index: 3 },
         ];
       },
       async update(tabId, options) {
@@ -81,7 +82,67 @@ test("return flow closes the game tab before opening the popup", async () => {
 
   const response = await new Promise((resolve) => {
     const keepChannelOpen = onMessage(
-      { type: "retro-games:return-to-cabinet" },
+      { type: "retro-games:return-to-cabinet", originTabId: 8 },
+      { tab: { id: 9, windowId: 4 } },
+      resolve,
+    );
+    assert.equal(keepChannelOpen, true);
+  });
+
+  assert.equal(response.ok, true);
+  const updateCall = calls.find(([operation]) => operation === "update");
+  assert.deepEqual(updateCall, ["update", 8, true]);
+  assert.deepEqual(
+    calls.map(([operation]) => operation),
+    ["query", "update", "remove", "openPopup"],
+  );
+});
+
+test("return flow falls back to the first remaining tab when origin is closed", async () => {
+  const background = await readFile(
+    new URL("background.js", projectRoot),
+    "utf8",
+  );
+  const calls = [];
+  let onMessage;
+  const chromeMock = {
+    runtime: {
+      onMessage: {
+        addListener(listener) {
+          onMessage = listener;
+        },
+      },
+    },
+    tabs: {
+      async query({ windowId }) {
+        calls.push(["query", windowId]);
+        return [
+          { id: 8, windowId, index: 2 },
+          { id: 9, windowId, index: 3 },
+          { id: 5, windowId, index: 0 },
+        ];
+      },
+      async update(tabId, options) {
+        calls.push(["update", tabId, options.active]);
+      },
+      async create(options) {
+        calls.push(["create", options.windowId]);
+      },
+      async remove(tabId) {
+        calls.push(["remove", tabId]);
+      },
+    },
+    action: {
+      async openPopup(options) {
+        calls.push(["openPopup", options.windowId]);
+      },
+    },
+  };
+  runInNewContext(background, { chrome: chromeMock });
+
+  const response = await new Promise((resolve) => {
+    const keepChannelOpen = onMessage(
+      { type: "retro-games:return-to-cabinet", originTabId: 44 },
       { tab: { id: 9, windowId: 4 } },
       resolve,
     );
@@ -93,6 +154,22 @@ test("return flow closes the game tab before opening the popup", async () => {
     calls.map(([operation]) => operation),
     ["query", "update", "remove", "openPopup"],
   );
+  assert.deepEqual(
+    calls.find(([operation]) => operation === "update"),
+    ["update", 5, true],
+  );
+});
+
+test("new-tab launch carries the originating tab ID through the return button", async () => {
+  const popupScript = await readFile(new URL("popup.js", projectRoot), "utf8");
+  const gamePageScript = await readFile(
+    new URL("game-page.js", projectRoot),
+    "utf8",
+  );
+
+  assert.match(popupScript, /chrome\.tabs\.query\(\{\s*active: true/);
+  assert.match(popupScript, /searchParams\.set\("originTab"/);
+  assert.match(gamePageScript, /originTabId: Number\.isInteger\(originTabId\)/);
 });
 
 test("catalogue includes each game with valid artwork and modes", async () => {
@@ -120,9 +197,20 @@ test("catalogue includes each game with valid artwork and modes", async () => {
     const game = games.find((item) => item.id === gameId);
     assert.ok(game.modes.some((mode) => mode.id === "two-players"));
   }
+
+  for (const gameId of [
+    "pong",
+    "breakout",
+    "snake",
+    "space-invaders",
+    "missile-command",
+  ]) {
+    const game = games.find((item) => item.id === gameId);
+    assert.ok(game.modes.some((mode) => mode.id === "cpu-demo"));
+  }
 });
 
-test("high scores are validated, ranked, and limited to ten", () => {
+test("high scores are validated and limited to the top five per game", () => {
   const gameIds = games.map((game) => game.id);
   const scores = normalizeHighScores(
     [
@@ -147,16 +235,34 @@ test("high scores are validated, ranked, and limited to ten", () => {
     )[0].score,
     40,
   );
-  assert.equal(
-    normalizeHighScores(
-      Array.from({ length: 12 }, (_, index) => ({
+  const perGameScores = normalizeHighScores(
+    [
+      ...Array.from({ length: 12 }, (_, index) => ({
         gameId: "snake",
         score: index,
-        player: "Player",
+        player: "Snake player",
       })),
-      gameIds,
-    ).length,
-    10,
+      ...Array.from({ length: 8 }, (_, index) => ({
+        gameId: "pong",
+        score: index + 20,
+        player: "Pong player",
+      })),
+    ],
+    gameIds,
+  );
+  assert.equal(
+    perGameScores.filter((entry) => entry.gameId === "snake").length,
+    5,
+  );
+  assert.equal(
+    perGameScores.filter((entry) => entry.gameId === "pong").length,
+    5,
+  );
+  assert.deepEqual(
+    perGameScores
+      .filter((entry) => entry.gameId === "snake")
+      .map((entry) => entry.score),
+    [11, 10, 9, 8, 7],
   );
 });
 
@@ -244,9 +350,14 @@ test("game options is the third tab and the standalone page assets exist", async
     (match) => match[1],
   );
   assert.deepEqual(tabOrder, ["games", "scores", "game-options"]);
+  assert.match(popup, /id="score-game-select"/);
+  assert.doesNotMatch(popup, /Saved separately for each game\./);
+  assert.match(popup, /Ian Smith Consulting - Est 1965/);
 
   const gamePageUrl = new URL("game.html", projectRoot);
   const gamePage = await readFile(gamePageUrl, "utf8");
+  assert.match(gamePage, /id="game-tab-scores"/);
+  assert.match(gamePage, /Ian Smith Consulting - Est 1965/);
   const references = [...gamePage.matchAll(/\b(?:src|href)=["']([^"']+)["']/g)]
     .map((match) => match[1])
     .filter((reference) => !/^(?:[a-z][a-z\d+.-]*:|#)/i.test(reference));

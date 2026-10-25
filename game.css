@@ -140,6 +140,45 @@ h1 {
   font-size: 11px;
 }
 
+.game-tabs {
+  display: flex;
+  flex: none;
+  gap: 5px;
+  margin-top: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.game-tabs button {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.game-tabs button[aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+}
+
+.game-tabs button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: -2px;
+}
+
+.game-tab-panel[hidden] {
+  display: none;
+}
+
+.game-tab-panel {
+  min-height: 0;
+  flex: 1;
+}
+
 .playfield {
   display: flex;
   min-height: 340px;
@@ -151,6 +190,84 @@ h1 {
   border: 1px solid var(--line);
   background: var(--panel);
   text-align: center;
+}
+
+.game-scores-panel {
+  padding-top: 20px;
+}
+
+.game-scores-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.game-scores-heading .eyebrow {
+  margin-bottom: 5px;
+}
+
+.game-scores-heading h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 20px;
+}
+
+.game-score-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.game-score-table caption {
+  padding: 0 0 8px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: left;
+}
+
+.game-score-table th {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+  color: var(--accent);
+  font-family: Consolas, monospace;
+  font-size: 10px;
+  font-weight: 400;
+  text-align: left;
+}
+
+.game-score-table td {
+  overflow: hidden;
+  padding: 11px 6px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.game-score-table th:first-child,
+.game-score-table td:first-child {
+  width: 42px;
+}
+
+.game-score-table th:last-child,
+.game-score-table td:last-child {
+  width: 110px;
+  text-align: right;
+}
+
+.game-score-table td:last-child {
+  color: var(--accent);
+  font-family: Consolas, monospace;
+  font-weight: 700;
+}
+
+.game-score-table .empty-scores {
+  padding: 38px 12px;
+  color: var(--muted);
+  text-align: center;
+  white-space: normal;
 }
 
 .playfield-mark {
@@ -193,6 +310,10 @@ h1 {
 
   .game-content {
     padding-top: 24px;
+  }
+
+  .game-tabs {
+    margin-top: 16px;
   }
 
   h1 {

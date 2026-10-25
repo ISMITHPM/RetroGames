@@ -603,6 +603,31 @@ h1 span {
   font-size: 9px;
 }
 
+.score-game-filter {
+  display: grid;
+  gap: 3px;
+  color: var(--accent);
+  font-family: Consolas, monospace;
+  font-size: 9px;
+}
+
+.score-game-filter select {
+  max-width: 148px;
+  min-height: 29px;
+  padding: 4px 20px 4px 7px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-family: var(--font-family);
+  font-size: 11px;
+}
+
+.score-game-filter select:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
 .score-table {
   width: 100%;
   border-collapse: collapse;
@@ -668,7 +693,7 @@ h1 span {
   padding-top: 7px;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 9px;
+  font-size: 8px;
 }
 
 @keyframes power-on {

@@ -1,9 +1,15 @@
-async function returnToCabinet(gameTab) {
+async function returnToCabinet(gameTab, originTabId) {
   const tabs = await chrome.tabs.query({ windowId: gameTab.windowId });
-  const fallbackTab = tabs.find((tab) => tab.id !== gameTab.id);
+  const originTab = tabs.find(
+    (tab) => tab.id === originTabId && tab.id !== gameTab.id,
+  );
+  const fallbackTab = tabs
+    .filter((tab) => tab.id !== gameTab.id)
+    .sort((first, second) => first.index - second.index)[0];
+  const returnTab = originTab ?? fallbackTab;
 
-  if (fallbackTab) {
-    await chrome.tabs.update(fallbackTab.id, { active: true });
+  if (returnTab) {
+    await chrome.tabs.update(returnTab.id, { active: true });
   } else {
     await chrome.tabs.create({ windowId: gameTab.windowId, active: true });
   }
@@ -19,7 +25,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return false;
   }
 
-  returnToCabinet(sender.tab).then(
+  returnToCabinet(sender.tab, message.originTabId).then(
     () => sendResponse({ ok: true }),
     () => sendResponse({ ok: false }),
   );

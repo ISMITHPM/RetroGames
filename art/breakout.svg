@@ -1,17 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
-  <rect width="160" height="100" rx="8" fill="#251d2a" />
-  <g stroke="#251d2a" stroke-width="2">
-    <rect x="23" y="17" width="27" height="10" rx="2" fill="#ef825e" />
-    <rect x="52" y="17" width="27" height="10" rx="2" fill="#e5bd60" />
-    <rect x="81" y="17" width="27" height="10" rx="2" fill="#91ce72" />
-    <rect x="110" y="17" width="27" height="10" rx="2" fill="#6cbdd0" />
-    <rect x="23" y="29" width="27" height="10" rx="2" fill="#ef825e" />
-    <rect x="52" y="29" width="27" height="10" rx="2" fill="#e5bd60" />
-    <rect x="81" y="29" width="27" height="10" rx="2" fill="#91ce72" />
-    <rect x="110" y="29" width="27" height="10" rx="2" fill="#6cbdd0" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80">
+  <defs>
+    <pattern id="scanlines" width="2" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 3.5h2" stroke="#7fffe0" stroke-opacity=".08" />
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.2" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="296" height="76" rx="5" fill="#07141a" stroke="#28636a" stroke-width="2" />
+  <rect x="7" y="7" width="286" height="66" rx="2" fill="#091b20" />
+  <path d="M16 15h30m-30 5h13m225-5h30m-13 5h13" fill="none" stroke="#287c70" stroke-width="1.5" />
+  <g stroke="#45bda5" stroke-width="1.5">
+    <rect x="79" y="19" width="28" height="8" rx="1" fill="#67dbb5" />
+    <rect x="110" y="19" width="28" height="8" rx="1" fill="#9ff28f" />
+    <rect x="141" y="19" width="28" height="8" rx="1" fill="#67dbb5" />
+    <rect x="172" y="19" width="28" height="8" rx="1" fill="#9ff28f" />
+    <rect x="79" y="30" width="28" height="8" rx="1" fill="#9ff28f" />
+    <rect x="110" y="30" width="28" height="8" rx="1" fill="#67dbb5" />
+    <rect x="172" y="30" width="28" height="8" rx="1" fill="#67dbb5" />
   </g>
-  <path d="m72 52 7-7 7 7" fill="none" stroke="#f5d47d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
-  <circle cx="79" cy="61" r="4" fill="#fff0ba" />
-  <rect x="55" y="78" width="50" height="7" rx="3.5" fill="#9bcfdd" />
-  <path d="M28 68h18m68 0h18" stroke="#56445e" stroke-width="2" />
+  <path d="m151 48 5-5 5 5" fill="none" stroke="#83f5c9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+  <circle cx="156" cy="54" r="3" fill="#d0ff8a" filter="url(#glow)" />
+  <rect x="128" y="63" width="56" height="4" rx="2" fill="#d0ff8a" filter="url(#glow)" />
+  <rect x="7" y="7" width="286" height="66" rx="2" fill="url(#scanlines)" />
 </svg>

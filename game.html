@@ -22,11 +22,67 @@
           <span id="game-mode"></span>
           <span id="cabinet-mode"></span>
         </div>
-        <div class="playfield">
-          <div class="playfield-mark" aria-hidden="true">+</div>
-          <p>GAME SPACE READY</p>
-          <span>Gameplay will be added here.</span>
-        </div>
+        <nav class="game-tabs" role="tablist" aria-label="Game sections">
+          <button
+            type="button"
+            id="game-tab-play"
+            role="tab"
+            aria-controls="game-panel-play"
+            aria-selected="true"
+          >
+            Game
+          </button>
+          <button
+            type="button"
+            id="game-tab-scores"
+            role="tab"
+            aria-controls="game-panel-scores"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            High Scores
+          </button>
+        </nav>
+        <section
+          class="game-tab-panel"
+          id="game-panel-play"
+          role="tabpanel"
+          aria-labelledby="game-tab-play"
+        >
+          <div class="playfield">
+            <div class="playfield-mark" aria-hidden="true">+</div>
+            <p>GAME SPACE READY</p>
+            <span>Gameplay will be added here.</span>
+          </div>
+        </section>
+        <section
+          class="game-tab-panel game-scores-panel"
+          id="game-panel-scores"
+          role="tabpanel"
+          aria-labelledby="game-tab-scores"
+          hidden
+        >
+          <div class="game-scores-heading">
+            <div>
+              <p class="eyebrow">ARCADE RECORDS</p>
+              <h2>Top Scores</h2>
+            </div>
+            <span class="score-limit">TOP 5</span>
+          </div>
+          <table class="game-score-table">
+            <caption id="game-score-caption">
+              Top five for this game
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">PLAYER</th>
+                <th scope="col">SCORE</th>
+              </tr>
+            </thead>
+            <tbody id="game-score-rows"></tbody>
+          </table>
+        </section>
       </section>
       <p
         class="return-status"
@@ -34,9 +90,10 @@
         role="status"
         aria-live="polite"
       ></p>
-      <footer class="game-footer">A CLASSIC IN THE MAKING</footer>
+      <footer class="game-footer">Ian Smith Consulting - Est 1965</footer>
     </main>
     <script src="games.js"></script>
+    <script src="high-scores.js"></script>
     <script src="game-page.js"></script>
   </body>
 </html>
