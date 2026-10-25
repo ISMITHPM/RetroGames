@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+  <rect width="160" height="100" rx="8" fill="#251d2a" />
+  <g stroke="#251d2a" stroke-width="2">
+    <rect x="23" y="17" width="27" height="10" rx="2" fill="#ef825e" />
+    <rect x="52" y="17" width="27" height="10" rx="2" fill="#e5bd60" />
+    <rect x="81" y="17" width="27" height="10" rx="2" fill="#91ce72" />
+    <rect x="110" y="17" width="27" height="10" rx="2" fill="#6cbdd0" />
+    <rect x="23" y="29" width="27" height="10" rx="2" fill="#ef825e" />
+    <rect x="52" y="29" width="27" height="10" rx="2" fill="#e5bd60" />
+    <rect x="81" y="29" width="27" height="10" rx="2" fill="#91ce72" />
+    <rect x="110" y="29" width="27" height="10" rx="2" fill="#6cbdd0" />
+  </g>
+  <path d="m72 52 7-7 7 7" fill="none" stroke="#f5d47d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+  <circle cx="79" cy="61" r="4" fill="#fff0ba" />
+  <rect x="55" y="78" width="50" height="7" rx="3.5" fill="#9bcfdd" />
+  <path d="M28 68h18m68 0h18" stroke="#56445e" stroke-width="2" />
+</svg>

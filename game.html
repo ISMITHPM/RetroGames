@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="classic">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RetroGames</title>
+    <link rel="stylesheet" href="game.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="game-header">
+        <button type="button" class="back-link" id="back-to-cabinet">
+          <span aria-hidden="true">←</span> Cabinet
+        </button>
+        <span class="brand-label">RETROGAMES ARCADE</span>
+      </header>
+
+      <section class="game-content" aria-labelledby="game-title">
+        <p class="eyebrow">NOW PLAYING</p>
+        <h1 id="game-title">RetroGames</h1>
+        <div class="game-context">
+          <span id="game-mode"></span>
+          <span id="cabinet-mode"></span>
+        </div>
+        <div class="playfield">
+          <div class="playfield-mark" aria-hidden="true">+</div>
+          <p>GAME SPACE READY</p>
+          <span>Gameplay will be added here.</span>
+        </div>
+      </section>
+      <p
+        class="return-status"
+        id="return-status"
+        role="status"
+        aria-live="polite"
+      ></p>
+      <footer class="game-footer">A CLASSIC IN THE MAKING</footer>
+    </main>
+    <script src="games.js"></script>
+    <script src="game-page.js"></script>
+  </body>
+</html>

@@ -1,0 +1,205 @@
+:root {
+  color-scheme: dark;
+  --font-family: "Courier New", "Lucida Console", monospace;
+  font-family: var(--font-family);
+  color: #f3f0db;
+  background: #101714;
+  --page: #101714;
+  --surface: #1d2721;
+  --panel: #17221b;
+  --text: #f3f0db;
+  --muted: #a5b5a8;
+  --line: #3e5545;
+  --accent: #86ce83;
+  --strong: #2b7136;
+  --orange: #ed9358;
+  --grid: #ffffff09;
+}
+
+:root[data-theme="modern"] {
+  color-scheme: light;
+  --font-family:
+    "Aptos", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  color: #173149;
+  background: #e7f0fa;
+  --page: #e7f0fa;
+  --surface: #f7faff;
+  --panel: #e5f0fa;
+  --text: #173149;
+  --muted: #587087;
+  --line: #a8bfd5;
+  --accent: #28649d;
+  --strong: #28649d;
+  --orange: #bd5e2e;
+  --grid: #224b7210;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  background-color: var(--page);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.game-shell {
+  display: flex;
+  width: min(960px, 100%);
+  min-height: calc(100vh - 40px);
+  flex-direction: column;
+  margin: 0 auto;
+  padding: 20px 24px 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 8px 32px #0002;
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.back-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.back-link span {
+  margin-right: 5px;
+  color: var(--accent);
+}
+
+.back-link:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.return-status {
+  min-height: 16px;
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.brand-label,
+.eyebrow,
+.game-footer {
+  color: var(--accent);
+  font-family: Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.game-content {
+  display: flex;
+  width: min(760px, 100%);
+  flex: 1;
+  flex-direction: column;
+  align-self: center;
+  padding: 34px 0 24px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+}
+
+h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: 32px;
+}
+
+.game-context {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.game-context span {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.playfield {
+  display: flex;
+  min-height: 340px;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  text-align: center;
+}
+
+.playfield-mark {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: Consolas, monospace;
+  font-size: 28px;
+}
+
+.playfield p {
+  margin: 18px 0 6px;
+  color: var(--text);
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+
+.playfield span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.game-footer {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 540px) {
+  body {
+    padding: 10px;
+  }
+
+  .game-shell {
+    min-height: calc(100vh - 20px);
+    padding: 15px;
+  }
+
+  .game-content {
+    padding-top: 24px;
+  }
+
+  h1 {
+    font-size: 27px;
+  }
+
+  .playfield {
+    min-height: 260px;
+  }
+}

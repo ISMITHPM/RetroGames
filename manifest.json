@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "127",
+  "name": "RetroGames",
+  "version": "0.1.0",
+  "description": "A home for classic games in your browser.",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "RetroGames",
+    "default_icon": {
+      "16": "icons/invader16.png",
+      "48": "icons/invader48.png",
+      "128": "icons/invader128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/invader16.png",
+    "48": "icons/invader48.png",
+    "128": "icons/invader128.png"
+  }
+}

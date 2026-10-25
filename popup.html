@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-theme="classic">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RetroGames</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="cabinet">
+      <header class="masthead">
+        <h1 id="cabinet-title">Retro<span>Games</span></h1>
+      </header>
+
+      <nav
+        class="tabs"
+        id="cabinet-tabs"
+        role="tablist"
+        aria-label="Cabinet sections"
+      >
+        <button
+          type="button"
+          id="tab-games"
+          class="tab-button"
+          role="tab"
+          data-tab="games"
+          aria-controls="panel-games"
+          aria-selected="true"
+        >
+          Games
+        </button>
+        <button
+          type="button"
+          id="tab-scores"
+          class="tab-button"
+          role="tab"
+          data-tab="scores"
+          aria-controls="panel-scores"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Scores
+        </button>
+        <button
+          type="button"
+          id="tab-game-options"
+          class="tab-button"
+          role="tab"
+          data-tab="game-options"
+          aria-controls="panel-game-options"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Game Options
+        </button>
+      </nav>
+
+      <div class="tab-panels">
+        <section
+          id="panel-games"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-games"
+        >
+          <section aria-label="Arcade games">
+            <div class="game-grid" id="game-grid"></div>
+          </section>
+
+          <section class="selection-panel" aria-labelledby="selected-game">
+            <h2 id="selected-game"></h2>
+            <p class="game-description" id="game-description"></p>
+            <div class="mode-heading">PLAY MODE</div>
+            <div
+              class="mode-options"
+              id="mode-options"
+              role="group"
+              aria-label="Play mode"
+            ></div>
+            <button type="button" id="launch-game" class="launch-button">
+              Open Game
+            </button>
+            <p
+              class="selection-status"
+              id="selection-status"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </section>
+        </section>
+
+        <section
+          id="panel-scores"
+          class="tab-panel scores-panel"
+          role="tabpanel"
+          aria-labelledby="tab-scores"
+          hidden
+        >
+          <section class="score-section" aria-labelledby="score-title">
+            <div class="score-heading">
+              <div>
+                <p class="section-label">ARCADE RECORDS</p>
+                <h2 id="score-title">High Scores</h2>
+              </div>
+              <span class="score-limit">TOP 10</span>
+            </div>
+            <table class="score-table">
+              <caption>
+                Highest saved scores across all games
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">GAME</th>
+                  <th scope="col">PLAYER</th>
+                  <th scope="col">SCORE</th>
+                </tr>
+              </thead>
+              <tbody id="high-score-rows"></tbody>
+            </table>
+          </section>
+        </section>
+
+        <section
+          id="panel-game-options"
+          class="tab-panel options-panel"
+          role="tabpanel"
+          aria-labelledby="tab-game-options"
+          hidden
+        >
+          <section class="options-intro">
+            <p class="section-label">GAME PREFERENCES</p>
+            <p>Saved separately for each game.</p>
+            <p class="default-mode" id="default-options"></p>
+          </section>
+          <div
+            class="game-options-list"
+            id="game-options-list"
+            aria-label="Options for each game"
+          ></div>
+        </section>
+      </div>
+
+      <section id="popup-game-space" class="popup-game-space" hidden>
+        <button type="button" id="back-to-cabinet" class="back-button">
+          Back to cabinet
+        </button>
+        <div class="game-space-heading">
+          <h2 id="popup-game-title"></h2>
+          <p id="popup-game-mode"></p>
+          <span id="popup-cabinet-mode"></span>
+        </div>
+        <div class="game-stage">
+          <div class="stage-mark" aria-hidden="true">+</div>
+          <p>GAME SPACE READY</p>
+          <span>Gameplay will be added here.</span>
+        </div>
+      </section>
+
+      <footer class="cabinet-footer">
+        <span>PLAYER 1</span>
+        <span>EST. 198X</span>
+      </footer>
+    </main>
+    <script src="games.js"></script>
+    <script src="game-settings.js"></script>
+    <script src="high-scores.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
